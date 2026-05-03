@@ -1,0 +1,18 @@
+<html>
+<head>
+</head>
+<body>
+<script type="text/javascript">
+var n = parseInt(prompt("Introduceti numarul de elemente: "));
+var numbers = [];
+for (var i = 0; i < n; i++) {
+  numbers[i] = parseInt(prompt("Introduceti numarul " + (i + 1) + ": "));
+}
+numbers.sort((a, b) => a - b); // Ordine crescatoare
+alert("Numerele in ordine crescatoare: " + numbers.join(", "));
+
+numbers.sort((a, b) => b - a); // Ordine descrescatoare
+alert("Numerele in ordine descrescatoare: " + numbers.join(", "));
+</script>
+</body>
+</html>

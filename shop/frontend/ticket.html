@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ticket</title>
+</head>
+<body>
+
+<h1>Order Confirmed</h1>
+
+<div id="ticket"></div>
+
+<script>
+let name = localStorage.getItem("productName");
+let price = localStorage.getItem("productPrice");
+
+document.getElementById("ticket").innerHTML = `
+    <h2>Receipt</h2>
+    <p>Product: ${name}</p>
+    <p>Price: ${price} RON</p>
+    <p>Status: CONFIRMED</p>
+`;
+</script>
+
+</body>
+</html>

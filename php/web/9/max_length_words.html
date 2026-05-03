@@ -1,0 +1,24 @@
+<html>
+<head>
+</head>
+<body>
+<script type="text/javascript">
+var n = parseInt(prompt("Introduceti numarul de cuvinte: "));
+var cuvinte = [];
+for (var i = 0; i < n; i++) {
+  cuvinte[i] = prompt("Introduceti cuvantul " + (i + 1) + ": ");
+}
+var max_len = 0;
+var max_cuvinte = [];
+for (var i = 0; i < cuvinte.length; i++) {
+  if (cuvinte[i].length > max_len) {
+    max_len = cuvinte[i].length;
+    max_cuvinte = [cuvinte[i]];
+  } else if (cuvinte[i].length == max_len) {
+    max_cuvinte.push(cuvinte[i]);
+  }
+}
+alert("Cuvintele de lungime maxima sunt: " + max_cuvinte.join(", "));
+</script>
+</body>
+</html>

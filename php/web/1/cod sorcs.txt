@@ -1,0 +1,719 @@
+1
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+
+<title>Orar grupa INFO222 - an universitar 2025-2026</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#f4f6fb;
+}
+
+h1{
+    text-align:center;
+    font-family: Georgia;
+    color:#8b0000;
+    font-size:34px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th, td{
+    border:1px solid black;
+    text-align:center;
+    padding:8px;
+}
+
+th{
+    background:#b30000;
+    color:white;
+    font-size:18px;
+}
+
+.zi{
+    background:#dddddd;
+    font-weight:bold;
+    width:70px;
+}
+
+.ora{
+    background:#eeeeee;
+    font-weight:bold;
+    width:90px;
+}
+
+.curs{
+    background:#cfe2f3;
+    font-weight:bold;
+}
+
+.lab{
+    background:#d9ead3;
+}
+
+.seminar{
+    background:#fff2cc;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Orar Grupele INFO212 si alt group<br>An universitar 2025-2026</h1>
+
+<table>
+
+<tr>
+<th>Zi</th>
+<th>Ora</th>
+<th>INFO211</th>
+<th>INFO212</th>
+<th>INFO221</th>
+<th>INFO222</th>
+</tr>
+
+<tr>
+<td rowspan="6" class="zi">Luni</td>
+<td class="ora">08-10</td>
+<td class="lab">Medii și instrumente de programare<br>S120</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td class="ora">10-12</td>
+<td></td>
+<td class="curs">Programare WEB (Curs)<br>S109</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td class="ora">12-14</td>
+<td class="lab">Medii și instrumente de programare<br>S119</td>
+<td></td>
+<td class="lab">Programare WEB (Lab)<br>S122</td>
+<td></td>
+</tr>
+
+<tr>
+<td class="ora">14-16</td>
+<td></td>
+<td></td>
+<td class="curs">Metode avansate de programare<br>S109</td>
+<td></td>
+</tr>
+
+<tr>
+<td class="ora">16-18</td>
+<td></td>
+<td></td>
+<td class="lab">Medii și instrumente de programare<br>S119</td>
+<td></td>
+</tr>
+
+<tr>
+<td class="ora">18-20</td>
+<td></td><td></td><td></td><td></td>
+</tr>
+
+
+<tr>
+<td rowspan="6" class="zi">Marți</td>
+<td class="ora">08-10</td>
+<td></td>
+<td class="lab">Programare WEB (Lab)<br>S122</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td class="ora">10-12</td>
+<td></td>
+<td></td>
+<td class="curs">Rețele neuronale<br>S109</td>
+<td></td>
+</tr>
+
+<tr>
+<td class="ora">12-14</td>
+<td class="lab">Rețele neuronale (Lab)<br>S119</td>
+<td class="seminar">Limba Engleză<br>S001</td>
+<td class="seminar">Limba Engleză<br>S001</td>
+<td class="lab">Probabilități și statistică<br>S111</td>
+</tr>
+
+<tr>
+<td class="ora">14-16</td>
+<td class="seminar">Limba Engleză</td>
+<td class="lab">Rețele neuronale</td>
+<td></td>
+<td class="seminar">Limba Engleză</td>
+</tr>
+
+<tr>
+<td class="ora">16-18</td>
+<td></td>
+<td></td>
+<td class="lab">Rețele neuronale<br>S119</td>
+<td></td>
+</tr>
+
+<tr>
+<td class="ora">18-20</td>
+<td></td><td></td><td></td>
+<td class="lab">Rețele neuronale<br>S119</td>
+</tr>
+
+
+<tr>
+<td rowspan="5" class="zi">Miercuri</td>
+<td class="ora">10-12</td>
+<td colspan="4" class="curs">
+Didactica specialității (Curs) – S121
+</td>
+</tr>
+
+<tr>
+<td class="ora">12-14</td>
+<td colspan="4" class="seminar">
+Didactica specialității (Seminar)
+</td>
+</tr>
+
+<tr>
+<td class="ora">14-16</td>
+<td class="lab">Programare WEB<br>S121</td>
+<td></td>
+<td class="lab">Verif. și validarea sistemelor<br>S111</td>
+<td class="lab">Medii și instrumente<br>S122</td>
+</tr>
+
+<tr>
+<td class="ora">16-18</td>
+<td class="lab">Verif. și validarea sistemelor</td>
+<td></td>
+<td></td>
+<td class="lab">Programare WEB</td>
+</tr>
+
+<tr>
+<td class="ora">18-20</td>
+<td></td><td></td>
+<td></td>
+<td class="lab">Verif. și validarea sistemelor</td>
+</tr>
+
+
+<tr>
+<td rowspan="4" class="zi">Joi</td>
+<td class="ora">08-10</td>
+<td class="seminar">Rețele neuronale</td>
+<td class="seminar">Prob. și statistică</td>
+<td class="seminar">Rețele neuronale</td>
+<td class="seminar">Prob. și statistică</td>
+</tr>
+
+<tr>
+<td class="ora">10-12</td>
+<td></td>
+<td></td>
+<td></td>
+<td class="seminar">Rețele neuronale</td>
+</tr>
+
+<tr>
+<td class="ora">12-14</td>
+<td colspan="4" class="curs">
+Probabilități și statistică (Curs) – S109
+</td>
+</tr>
+
+<tr>
+<td class="ora">14-16</td>
+<td></td><td></td><td></td><td></td>
+</tr>
+
+
+<tr>
+<td rowspan="4" class="zi">Vineri</td>
+<td class="ora">08-10</td>
+<td></td>
+<td class="lab">Prob. și statistică<br>S121</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td class="ora">10-12</td>
+<td></td>
+<td></td>
+<td colspan="2" class="curs">
+Verif. și validarea sistemelor (Curs)
+</td>
+</tr>
+
+<tr>
+<td class="ora">12-14</td>
+<td class="lab">Prob. și statistică</td>
+<td class="lab">Verif. și validarea sistemelor</td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<td class="ora">14-16</td>
+<td class="seminar">Prob. și statistică</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+
+</table>
+
+</body>
+</html>
+
+2
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+
+<title>Pisica domestică</title>
+
+<style>
+
+body{
+    background-color:#f0f8ff;
+    font-family:Arial;
+    margin:40px;
+}
+
+h1{
+    text-align:center;
+    color:#003366;
+    font-family:Georgia;
+}
+
+img{
+    display:block;
+    margin:auto;
+    width:400px;
+    border-radius:15px;
+    border:4px solid #003366;
+}
+
+.info{
+    background:white;
+    padding:20px;
+    margin-top:20px;
+    border-radius:10px;
+    font-size:18px;
+    line-height:1.6;
+}
+
+a{
+    color:darkred;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Pisica Domestică (Felis catus)</h1>
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Cat03.jpg"
+alt="Pisica domestica">
+
+<div class="info">
+
+<p>
+<b>Pisica domestică</b> este un mamifer carnivor din familia
+Felidae și reprezintă unul dintre cele mai răspândite animale
+de companie din lume. Ea trăiește alături de oameni de mii de ani,
+fiind apreciată pentru abilitatea sa de a vâna rozătoare și pentru
+comportamentul afectuos.
+</p>
+
+<p>
+Pisicile au un corp flexibil, reflexe rapide și gheare retractabile,
+adaptări care le ajută la vânătoare. De asemenea, vederea nocturnă
+și simțul mirosului sunt foarte bine dezvoltate.
+</p>
+
+<p>
+Durata medie de viață a unei pisici domestice este între
+12 și 18 ani, în funcție de îngrijire și mediul de viață.
+Pisicile sunt animale independente, dar pot dezvolta relații
+puternice cu stăpânii lor.
+</p>
+
+<p>
+Mai multe informații găsiți pe Wikipedia:
+<br>
+<a href="https://ro.wikipedia.org/wiki/Pisică" target="_blank">
+https://ro.wikipedia.org/wiki/Pisică
+</a>
+</p>
+
+</div>
+
+</body>
+</html>
+
+3
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+
+<title>Cele mai mari râuri din România</title>
+
+<style>
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color:#eef5ff;
+    margin:40px;
+}
+
+h1{
+    text-align:center;
+    color:darkblue;
+    font-family:Georgia;
+}
+
+ul{
+    font-size:20px;
+}
+
+.rauri{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+
+li{
+    margin:10px 0;
+}
+
+.orase{
+    color:#003366;
+    font-size:18px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Cele mai mari râuri din România</h1>
+
+<div class="rauri">
+
+<ul>
+
+<li><b>Dunărea</b>
+    <ul class="orase">
+        <li>Drobeta-Turnu Severin</li>
+        <li>Giurgiu</li>
+        <li>Brăila</li>
+        <li>Galați</li>
+        <li>Tulcea</li>
+    </ul>
+</li>
+
+<li><b>Mureș</b>
+    <ul class="orase">
+        <li>Târgu Mureș</li>
+        <li>Alba Iulia</li>
+        <li>Deva</li>
+        <li>Arad</li>
+    </ul>
+</li>
+
+<li><b>Olt</b>
+    <ul class="orase">
+        <li>Sfântu Gheorghe</li>
+        <li>Râmnicu Vâlcea</li>
+        <li>Slatina</li>
+    </ul>
+</li>
+
+<li><b>Someș</b>
+    <ul class="orase">
+        <li>Cluj-Napoca</li>
+        <li>Dej</li>
+        <li>Satu Mare</li>
+    </ul>
+</li>
+
+<li><b>Prut</b>
+    <ul class="orase">
+        <li>Dorohoi</li>
+        <li>Iași</li>
+        <li>Galați (zonă apropiată)</li>
+    </ul>
+</li>
+
+</ul>
+
+</div>
+
+</body>
+</html>
+
+
+tema
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Pitești – Orașul Lalelelor</title>
+</head>
+
+<body bgcolor="#fff5f8">
+
+<!-- HEADER -->
+<table width="100%" height="180"
+background="https://upload.wikimedia.org/wikipedia/commons/6/6f/Tulips_in_Pitesti.jpg">
+
+<tr>
+<td align="center">
+
+<font size="7" color="white">
+<b>PITEȘTI – ORAȘUL LALELELOR 🌷</b>
+</font><br>
+
+<font size="5" color="white">
+Festivalul Primăverii
+</font>
+
+</td>
+</tr>
+</table>
+
+<!-- MENIU -->
+<table width="100%" bgcolor="#e6005c" cellpadding="15">
+<tr align="center">
+
+<td><a href="index.html"><font color="white"><b>Acasă</b></font></a></td>
+<td><a href="program.html"><font color="white"><b>Program</b></font></a></td>
+<td><a href="galerie.html"><font color="white"><b>Galerie</b></font></a></td>
+<td><a href="contact.html"><font color="white"><b>Contact</b></font></a></td>
+
+</tr>
+</table>
+
+<br>
+
+<!-- CONTINUT -->
+<table width="90%" align="center" bgcolor="white" cellpadding="25">
+
+<tr>
+
+<td width="55%">
+
+<font size="6" color="#cc0052">
+<b>Despre Eveniment</b>
+</font>
+
+<p>
+<b>Simfonia Lalelelor</b> este cel mai important
+festival cultural organizat anual în municipiul Pitești.
+Evenimentul celebrează frumusețea lalelelor și sosirea
+primăverii prin parade florale, expoziții și concerte.
+</p>
+
+<p>
+Festivalul aduce culoare orașului și creează
+o atmosferă de sărbătoare pentru locuitori și turiști.
+</p>
+
+</td>
+
+<td align="center">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfy1SFITdgmUR8SVEIlUDX1pvGA4JJGUzY34yEhUZvvZnMDZ8geSgpKJcMVKGZY7vLDOdFQro_OY929AeMuud-4qmCN2QNldd7AgjY1g&s=10"
+width="400" border="6">
+
+</td>
+
+</tr>
+
+</table>
+
+<br>
+
+<!-- SECTIUNI -->
+<table width="90%" align="center" cellpadding="20">
+
+<tr align="center">
+
+<td bgcolor="#ffd6e7">
+<font size="5"><b>🌷 Paradă Florală</b></font>
+<hr>
+Defilări spectaculoase inspirate
+din culorile lalelelor.
+</td>
+
+<td bgcolor="#ffe6f0">
+<font size="5"><b>🎵 Concerte</b></font>
+<hr>
+Muzică live și spectacole
+în aer liber.
+</td>
+
+<td bgcolor="#e6ffe6">
+<font size="5"><b>🌿 Expoziții</b></font>
+<hr>
+Aranjamente florale
+și creații artistice.
+</td>
+
+</tr>
+
+</table>
+
+<br>
+
+<!-- INFO BAR -->
+<table width="90%" align="center" bgcolor="#cc0052" cellpadding="15">
+<tr align="center">
+<td>
+<font color="white" size="4">
+📍 Parcul Lunca Argeșului | 📅 Aprilie 2026 | 🎟 Intrare liberă
+</font>
+</td>
+</tr>
+</table>
+
+<br>
+
+<!-- FOOTER -->
+<table width="100%" bgcolor="#990033" height="70">
+<tr>
+<td align="center">
+<font color="white">
+© 2026 Simfonia Lalelelor – Municipiul Pitești
+</font>
+</td>
+</tr>
+</table>
+
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Contact</title>
+</head>
+
+<body>
+
+<h1>Contact</h1>
+
+<a href="index.html">Acasă</a>
+
+<hr>
+
+<p><b>Locație:</b> Parcul Lunca Argeșului, Pitești</p>
+<p><b>Email:</b> festival@pitesti.ro</p>
+<p><b>Telefon:</b> 0248 123 456</p>
+
+<h3>Formular înscriere</h3>
+
+<form>
+Nume:<br>
+<input type="text"><br><br>
+
+Email:<br>
+<input type="email"><br><br>
+
+Mesaj:<br>
+<textarea rows="5" cols="30"></textarea><br><br>
+
+<input type="submit" value="Trimite">
+</form>
+
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Program Eveniment</title>
+</head>
+
+<body>
+
+<h1>Programul Festivalului</h1>
+
+<a href="index.html">Înapoi la Acasă</a>
+
+<hr>
+
+<ul>
+<li><b>Ziua 1</b> – Deschiderea oficială</li>
+<li>Parada florilor</li>
+<li>Concert în aer liber</li>
+
+<li><b>Ziua 2</b></li>
+<ul>
+<li>Expoziții florale</li>
+<li>Ateliere pentru copii</li>
+<li>Spectacol folcloric</li>
+</ul>
+
+<li><b>Ziua 3</b></li>
+<ul>
+<li>Târg tradițional</li>
+<li>Concert final</li>
+</ul>
+
+</ul>
+
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Galerie Foto</title>
+</head>
+
+<body>
+
+<h1>Galerie Foto</h1>
+
+<a href="index.html">Acasă</a>
+
+<hr>
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Tulip_garden.jpg" width="300">
+<img src="https://upload.wikimedia.org/wikipedia/commons/a/a3/Tulips_field.jpg" width="300">
+<img src="https://upload.wikimedia.org/wikipedia/commons/2/24/Tulips_red.jpg" width="300">
+
+</body>
+</html>

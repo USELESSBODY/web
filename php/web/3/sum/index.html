@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>PHP Exercises Menu</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial;
+
+    background: linear-gradient(-45deg,#6a11cb,#2575fc,#00c6ff,#7f00ff);
+    background-size:400% 400%;
+    animation:gradientMove 10s ease infinite;
+}
+
+/* moving gradient animation */
+@keyframes gradientMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.menu{
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    border-radius:20px;
+    padding:40px;
+    width:420px;
+    text-align:center;
+    box-shadow:0 8px 32px rgba(0,0,0,0.3);
+}
+
+h1{
+color:white;
+margin-bottom:25px;
+}
+
+a{
+display:block;
+text-decoration:none;
+margin:10px 0;
+padding:12px;
+border-radius:10px;
+background: rgba(255,255,255,0.2);
+color:white;
+font-weight:bold;
+transition:0.3s;
+}
+
+/* button hover animation */
+a:hover{
+transform:translateY(-5px) scale(1.05);
+background:rgba(255,255,255,0.4);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="menu">
+
+<h1>PHP Exercises</h1>
+
+<a href="ex1.html">1. Suma 1+2+...+n</a>
+
+<a href="ex2.html">2. Aria si Perimetru Dreptunghi</a>
+
+<a href="ex3.html">3. Numere Consecutive</a>
+
+<a href="ex4.html">4. Suma Numerelor Pare ≤ n</a>
+
+<a href="ex5.html">5. Calcul a^b</a>
+
+<a href="ex6.html">6. Numere Impare intre a si b</a>
+
+<a href="ex7.html">7. Numere Pare ≤ a</a>
+
+</div>
+
+</body>
+</html>

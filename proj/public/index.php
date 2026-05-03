@@ -1,0 +1,1 @@
+<?php include '../app/UI/Views/welcome.php'; ?>

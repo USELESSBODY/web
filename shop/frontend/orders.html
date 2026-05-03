@@ -1,0 +1,47 @@
+<?php
+session_start();
+if (!isset($_SESSION['admin'])) {
+    header("Location: login.html");
+    exit();
+}
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Orders</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<h1>Admin - Orders Panel</h1>
+
+<a href="../index.html">Back to site</a> |
+<a href="http://localhost/shop/backend/logout.php">Logout</a>
+
+<div id="orders"></div>
+
+<script>
+fetch("../../backend/get_orders.php")
+.then(res => res.json())
+.then(data => {
+    let html = "<h2>All Orders</h2>";
+
+    data.forEach(o => {
+        html += `
+            <div class="product">
+                <p><b>Customer:</b> ${o.customer_name}</p>
+                <p><b>Product:</b> ${o.product_name}</p>
+                <p><b>Price:</b> ${o.price} RON</p>
+                <p><b>Card:</b> ${o.card_number}</p>
+                <p><b>Date:</b> ${o.order_date}</p>
+            </div>
+        `;
+    });
+
+    document.getElementById("orders").innerHTML = html;
+});
+</script>
+
+</body>
+</html>

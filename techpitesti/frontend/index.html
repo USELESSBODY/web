@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechPitești — Magazin IT</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="index.html" class="navbar-brand">Tech<span>Pitești</span></a>
+    <ul class="navbar-nav">
+        <li><a href="index.html" class="active">Acasă</a></li>
+        <li><a href="products.html">Produse</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="navbar-cart" onclick="window.location.href='products.html'">
+        🛒 <span>Cumpără</span>
+    </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-glow"></div>
+    <h1 class="fade-in">Cel mai bun<br><span class="accent">magazin IT</span><br>din Pitești</h1>
+    <p class="fade-in" style="animation-delay:.1s">
+        Accesorii, componente și periferice IT la prețuri competitive.
+        Livrare rapidă în toată România, cu sediu în Pitești, Argeș.
+    </p>
+    <div class="hero-badges fade-in" style="animation-delay:.2s">
+        <span class="badge"><span class="dot"></span> Stoc disponibil</span>
+        <span class="badge">📦 Livrare 24h</span>
+        <span class="badge">🔧 Garanție 2 ani</span>
+        <span class="badge">🇷🇴 Produs în România</span>
+    </div>
+    <a href="products.html" class="btn btn-primary fade-in" style="animation-delay:.3s">
+        Vezi produsele →
+    </a>
+</section>
+
+<!-- WHY US -->
+<div class="section">
+    <div class="section-header">
+        <h2 class="section-title">De ce <span>TechPitești</span>?</h2>
+    </div>
+    <div class="features-grid">
+        <div class="feature-card fade-in">
+            <div class="feature-icon">💸</div>
+            <div class="feature-title">Cele mai bune prețuri</div>
+            <div class="feature-desc">Prețuri competitive, fără costuri ascunse. Comparăm constant cu piața.</div>
+        </div>
+        <div class="feature-card fade-in" style="animation-delay:.05s">
+            <div class="feature-icon">⚡</div>
+            <div class="feature-title">Livrare rapidă</div>
+            <div class="feature-desc">Comenzi plasate până la 14:00 sunt expediate în aceeași zi în Pitești.</div>
+        </div>
+        <div class="feature-card fade-in" style="animation-delay:.1s">
+            <div class="feature-icon">🛡️</div>
+            <div class="feature-title">Produse testate</div>
+            <div class="feature-desc">Fiecare produs este verificat și vine cu certificat de garanție.</div>
+        </div>
+        <div class="feature-card fade-in" style="animation-delay:.15s">
+            <div class="feature-icon">🤝</div>
+            <div class="feature-title">Suport local</div>
+            <div class="feature-desc">Echipă locală în Pitești, disponibilă pentru asistență tehnică gratuită.</div>
+        </div>
+    </div>
+</div>
+
+<!-- FEATURED PRODUCTS (loaded dynamically) -->
+<div class="section">
+    <div class="section-header">
+        <h2 class="section-title">Produse <span>populare</span></h2>
+        <a href="products.html" class="btn btn-outline btn-sm">Toate produsele</a>
+    </div>
+    <div id="featured-products" class="products-grid">
+        <div class="loading"><div class="spinner"></div> Se încarcă...</div>
+    </div>
+</div>
+
+<!-- ABOUT PITESTI -->
+<div class="section">
+    <div class="card">
+        <div style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;">
+            <div style="font-size:4rem">📍</div>
+            <div>
+                <h2 style="font-size:1.3rem;margin-bottom:.5rem">Bazați în <span style="color:var(--accent)">Pitești, Argeș</span></h2>
+                <p style="color:var(--text-secondary);font-size:.9rem;max-width:540px">
+                    TechPitești este un magazin local dedicat comunității IT din Pitești și județul Argeș.
+                    Colaborăm cu Universitatea din Pitești, Politehnica București (centrul Pitești) și
+                    companiile tech locale pentru a aduce cele mai noi produse la prețuri accesibile.
+                </p>
+                <div style="display:flex;gap:.75rem;margin-top:1rem;flex-wrap:wrap;">
+                    <span class="badge">🏙️ Pitești, Argeș</span>
+                    <span class="badge">🎓 Partener studențesc</span>
+                    <span class="badge">📞 0248 XXX XXX</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-brand">Tech<span style="color:var(--accent)">Pitești</span></div>
+    <p>© 2026 TechPitești — Magazin de accesorii IT în Pitești, Argeș</p>
+    <p style="margin-top:.5rem">
+        <a href="products.html">Produse</a> · 
+        <a href="contact.html">Contact</a> · 
+        <a href="admin/login.php">Admin</a>
+    </p>
+</footer>
+
+<script>
+// Load 4 featured products on homepage
+fetch('/techpitesti/backend/get_products.php')
+    .then(r => r.json())
+    .then(data => {
+        const container = document.getElementById('featured-products');
+        const featured = data.slice(0, 4);
+        if (!featured.length) {
+            container.innerHTML = '<div class="empty-state"><div class="empty-icon">📦</div><p>Niciun produs disponibil.</p></div>';
+            return;
+        }
+        container.innerHTML = featured.map(p => `
+            <div class="product-card fade-in" onclick="window.location.href='products.html'">
+                <div class="product-category">${p.category}</div>
+                <div class="product-name">${p.name}</div>
+                <div class="product-desc">${p.description}</div>
+                <div class="product-footer">
+                    <span class="product-price">${parseFloat(p.price).toFixed(2)} RON</span>
+                    <button class="btn btn-primary btn-sm" onclick="event.stopPropagation();openCheckout(${p.id},'${escHtml(p.name)}',${p.price})">Cumpără</button>
+                </div>
+            </div>
+        `).join('');
+    });
+
+function escHtml(s) { return s.replace(/'/g,"&#39;"); }
+function openCheckout(id, name, price) {
+    sessionStorage.setItem('productId', id);
+    sessionStorage.setItem('productName', name);
+    sessionStorage.setItem('productPrice', price);
+    window.location.href = 'checkout.html';
+}
+</script>
+</body>
+</html>

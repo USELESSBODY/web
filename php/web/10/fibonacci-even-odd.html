@@ -1,0 +1,26 @@
+<html>
+<body>
+<h3>Primele 30 de elemente din șirul lui Fibonacci</h3>
+<script type="text/javascript">
+var fibonacci = [0, 1];  
+
+for (var i = 2; i < 30; i++) {
+    fibonacci.push(fibonacci[i - 1] + fibonacci[i - 2]);
+}
+
+var pare = [];
+var impare = [];
+
+for (var i = 0; i < fibonacci.length; i++) {
+    if (fibonacci[i] % 2 === 0) {
+        pare.push(fibonacci[i]);
+    } else {
+        impare.push(fibonacci[i]);
+    }
+}
+
+document.write("Elemente pare: " + pare.join(", ") + "<br/>");
+document.write("Elemente impare: " + impare.join(", ") + "<br/>");
+</script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — TechPitești</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="navbar-brand">Tech<span>Pitești</span></a>
+    <ul class="navbar-nav">
+        <li><a href="index.html">Acasă</a></li>
+        <li><a href="products.html">Produse</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <button class="navbar-cart" onclick="window.location.href='products.html'">🛒 Cumpără</button>
+</nav>
+
+<div class="section" style="max-width:860px">
+    <div class="section-header">
+        <h1 class="section-title">Contactează-<span>ne</span></h1>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;flex-wrap:wrap">
+
+        <!-- CONTACT FORM -->
+        <div class="card fade-in">
+            <div class="card-header">
+                <span class="card-title">Trimite un mesaj</span>
+            </div>
+            <div id="successMsg" style="display:none;background:rgba(0,229,122,0.1);border:1px solid rgba(0,229,122,0.3);border-radius:8px;padding:.9rem 1rem;color:var(--success);margin-bottom:1rem;font-size:.9rem">
+                ✓ Mesajul a fost trimis cu succes! Vă vom răspunde în 24h.
+            </div>
+            <div class="form-group">
+                <label class="form-label">Nume</label>
+                <input id="cName" class="form-input" placeholder="Ion Popescu" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <input id="cEmail" class="form-input" type="email" placeholder="ion@example.com" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Mesaj</label>
+                <textarea id="cMsg" class="form-textarea" placeholder="Scrie mesajul tău aici..."></textarea>
+            </div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="sendMessage()">
+                📨 Trimite mesajul
+            </button>
+        </div>
+
+        <!-- INFO -->
+        <div style="display:flex;flex-direction:column;gap:1rem">
+            <div class="feature-card fade-in">
+                <div class="feature-icon">📍</div>
+                <div class="feature-title">Adresă</div>
+                <div class="feature-desc">Str. Victoriei 42, Pitești, Argeș, România</div>
+            </div>
+            <div class="feature-card fade-in" style="animation-delay:.07s">
+                <div class="feature-icon">📞</div>
+                <div class="feature-title">Telefon</div>
+                <div class="feature-desc">+40 248 XXX XXX<br>Luni–Vineri, 09:00–18:00</div>
+            </div>
+            <div class="feature-card fade-in" style="animation-delay:.14s">
+                <div class="feature-icon">📧</div>
+                <div class="feature-title">Email</div>
+                <div class="feature-desc">contact@techpitesti.ro</div>
+            </div>
+            <div class="feature-card fade-in" style="animation-delay:.21s">
+                <div class="feature-icon">🕐</div>
+                <div class="feature-title">Program</div>
+                <div class="feature-desc">
+                    Luni – Vineri: 09:00 – 18:00<br>
+                    Sâmbătă: 10:00 – 14:00<br>
+                    Duminică: Închis
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="toast-container" id="toasts"></div>
+
+<footer>
+    <div class="footer-brand">Tech<span style="color:var(--accent)">Pitești</span></div>
+    <p>© 2026 TechPitești — Pitești, Argeș</p>
+</footer>
+
+<script>
+function sendMessage() {
+    const name  = document.getElementById('cName').value.trim();
+    const email = document.getElementById('cEmail').value.trim();
+    const msg   = document.getElementById('cMsg').value.trim();
+
+    if (!name || !email || !msg) {
+        showToast('Completează toate câmpurile!', 'error');
+        return;
+    }
+
+    const form = new FormData();
+    form.append('name', name);
+    form.append('email', email);
+    form.append('message', msg);
+
+    fetch('/techpitesti/backend/save_message.php', { method: 'POST', body: form })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                document.getElementById('successMsg').style.display = 'block';
+                document.getElementById('cName').value  = '';
+                document.getElementById('cEmail').value = '';
+                document.getElementById('cMsg').value   = '';
+            } else {
+                showToast('Eroare la trimitere. Încearcă din nou.', 'error');
+            }
+        })
+        .catch(() => showToast('Eroare de rețea.', 'error'));
+}
+
+function showToast(msg, type = 'success') {
+    const t = document.createElement('div');
+    t.className = `toast ${type}`;
+    t.textContent = msg;
+    document.getElementById('toasts').appendChild(t);
+    setTimeout(() => t.remove(), 3500);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+TechPitești - Magazin IT Pitești
+=================================
+Informații despre magazin
+
+Adresă: Str. Victoriei 42, Pitești, Argeș, 110017
+Telefon: +40 248 XXX XXX
+Email: contact@techpitesti.ro
+Web: http://localhost/techpitesti/
+
+Program de lucru:
+  Luni    - Vineri : 09:00 - 18:00
+  Sâmbătă          : 10:00 - 14:00
+  Duminică          : Închis
+
+Categorii de produse:
+  - Gaming (mouse, tastatură, căști gaming)
+  - Tastaturi (mecanice, membrane, wireless)
+  - Audio (căști, boxe, microfoane)
+  - Stocare (SSD, HDD, USB)
+  - Monitoare (IPS, VA, gaming)
+  - Periferice (webcam, hub-uri, trackpad)
+  - Componente (plăci video, RAM, procesoare)
+  - Accesorii (cabluri, adaptoare, suporturi)
+
+Politică de retur: 30 de zile, produs în stare originală.
+Garanție: minim 2 ani pe toate produsele.
+
+Furnizori principali:
+  - Distribuitori autorizați din România
+  - Import direct UE fără TVA suplimentar

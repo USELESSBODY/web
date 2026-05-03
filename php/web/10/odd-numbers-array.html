@@ -1,0 +1,18 @@
+<html>
+<body>
+<h3>Primele n numere impare</h3>
+<script type="text/javascript">
+var n = 10;  
+var numere_impare = [];
+
+for (var i = 1; numere_impare.length < n; i += 2) {
+    numere_impare.push(i);
+}
+
+document.write("Numere impare în ordine crescătoare: " + numere_impare.join(", ") + "<br/>");
+
+numere_impare.reverse();
+document.write("Numere impare în ordine descrescătoare: " + numere_impare.join(", ") + "<br/>");
+</script>
+</body>
+</html>

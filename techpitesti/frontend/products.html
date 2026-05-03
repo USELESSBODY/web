@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produse — TechPitești</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="navbar-brand">Tech<span>Pitești</span></a>
+    <ul class="navbar-nav">
+        <li><a href="index.html">Acasă</a></li>
+        <li><a href="products.html" class="active">Produse</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="navbar-cart" id="cartBtn">🛒 <span id="cartCount">0</span></button>
+</nav>
+
+<div class="section">
+    <div class="section-header">
+        <h1 class="section-title">Toate <span>produsele</span></h1>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filter-bar">
+        <input type="text" id="search" class="search-input" placeholder="Caută produse...">
+        <div class="cat-filter" id="catFilter">
+            <button class="cat-btn active" data-cat="">Toate</button>
+        </div>
+    </div>
+
+    <!-- GRID -->
+    <div id="products" class="products-grid">
+        <div class="loading"><div class="spinner"></div> Se încarcă produsele...</div>
+    </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal">
+    <div class="modal">
+        <div class="modal-header">
+            <span class="modal-title">Finalizare comandă</span>
+            <button class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <div id="modalProductInfo" style="background:var(--bg-secondary);border:1px solid var(--border);border-radius:8px;padding:1rem;margin-bottom:1.25rem;">
+            <div id="modalProductName" style="font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:.25rem;"></div>
+            <div id="modalProductPrice" style="color:var(--accent);font-size:1.2rem;font-weight:800;font-family:'Syne',sans-serif;"></div>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Numele tău</label>
+            <input id="custName" class="form-input" placeholder="Ion Popescu" required>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Email</label>
+            <input id="custEmail" class="form-input" type="email" placeholder="ion@example.com" required>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:.5rem" onclick="placeOrder()">
+            ✓ Plasează comanda
+        </button>
+    </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toasts"></div>
+
+<footer>
+    <div class="footer-brand">Tech<span style="color:var(--accent)">Pitești</span></div>
+    <p>© 2026 TechPitești — Pitești, Argeș</p>
+</footer>
+
+<script>
+let currentProduct = null;
+let cartCount = 0;
+
+// Load categories
+fetch('/techpitesti/backend/get_categories.php')
+    .then(r => r.json())
+    .then(cats => {
+        const bar = document.getElementById('catFilter');
+        cats.forEach(c => {
+            const btn = document.createElement('button');
+            btn.className = 'cat-btn';
+            btn.dataset.cat = c;
+            btn.textContent = c;
+            btn.onclick = () => setCategory(c);
+            bar.appendChild(btn);
+        });
+    });
+
+function setCategory(cat) {
+    document.querySelectorAll('.cat-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.cat === cat);
+    });
+    loadProducts(document.getElementById('search').value, cat);
+}
+
+function loadProducts(search = '', category = '') {
+    const container = document.getElementById('products');
+    container.innerHTML = '<div class="loading"><div class="spinner"></div> Se încarcă...</div>';
+
+    let url = `/techpitesti/backend/get_products.php?search=${encodeURIComponent(search)}&category=${encodeURIComponent(category)}`;
+
+    fetch(url)
+        .then(r => r.json())
+        .then(data => {
+            if (!data.length) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-icon">🔍</div><p>Niciun produs găsit.</p></div>';
+                return;
+            }
+            container.innerHTML = data.map((p, i) => `
+                <div class="product-card fade-in" style="animation-delay:${i * 0.04}s">
+                    <div class="product-category">${p.category}</div>
+                    <div class="product-name">${p.name}</div>
+                    <div class="product-desc">${p.description}</div>
+                    <div class="product-footer">
+                        <span class="product-price">${parseFloat(p.price).toFixed(2)} RON</span>
+                        <button class="btn btn-primary btn-sm"
+                            onclick="openCheckout(${p.id},'${escHtml(p.name)}',${p.price})">
+                            Cumpără
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        });
+}
+
+// Search with debounce
+let debTimer;
+document.getElementById('search').addEventListener('input', function() {
+    clearTimeout(debTimer);
+    debTimer = setTimeout(() => {
+        const activeCat = document.querySelector('.cat-btn.active')?.dataset.cat || '';
+        loadProducts(this.value, activeCat);
+    }, 300);
+});
+
+function escHtml(s) { return s.replace(/'/g, "&#39;").replace(/"/g, '&quot;'); }
+
+function openCheckout(id, name, price) {
+    currentProduct = { id, name, price };
+    document.getElementById('modalProductName').textContent = name;
+    document.getElementById('modalProductPrice').textContent = parseFloat(price).toFixed(2) + ' RON';
+    document.getElementById('checkoutModal').classList.add('open');
+}
+
+function closeModal() {
+    document.getElementById('checkoutModal').classList.remove('open');
+}
+
+function placeOrder() {
+    const name  = document.getElementById('custName').value.trim();
+    const email = document.getElementById('custEmail').value.trim();
+
+    if (!name || !email) { showToast('Completează toate câmpurile!', 'error'); return; }
+    if (!currentProduct)  { showToast('Niciun produs selectat!', 'error'); return; }
+
+    const form = new FormData();
+    form.append('customer_name',  name);
+    form.append('customer_email', email);
+    form.append('product_name',   currentProduct.name);
+    form.append('product_id',     currentProduct.id);
+    form.append('price',          currentProduct.price);
+
+    fetch('/techpitesti/backend/save_order.php', { method: 'POST', body: form })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                closeModal();
+                cartCount++;
+                document.getElementById('cartCount').textContent = cartCount;
+                // Store for ticket
+                sessionStorage.setItem('lastOrder', JSON.stringify({
+                    name, email,
+                    product: currentProduct.name,
+                    price: currentProduct.price,
+                    orderId: data.order_id
+                }));
+                window.location.href = 'ticket.html';
+            } else {
+                showToast(data.error || 'Eroare la plasarea comenzii.', 'error');
+            }
+        })
+        .catch(() => showToast('Eroare de rețea.', 'error'));
+}
+
+function showToast(msg, type = 'success') {
+    const t = document.createElement('div');
+    t.className = `toast ${type}`;
+    t.innerHTML = (type === 'success' ? '✓ ' : '✗ ') + msg;
+    document.getElementById('toasts').appendChild(t);
+    setTimeout(() => t.remove(), 3500);
+}
+
+// Click outside to close modal
+document.getElementById('checkoutModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+});
+
+// Initial load
+loadProducts();
+</script>
+</body>
+</html>

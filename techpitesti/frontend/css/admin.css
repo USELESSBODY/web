@@ -1,0 +1,62 @@
+/* Admin-specific additions */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+@media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+
+.action-btns { display: flex; gap: .5rem; }
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-primary);
+}
+.login-card {
+    width: 100%;
+    max-width: 400px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2.5rem;
+    box-shadow: var(--shadow);
+}
+.login-logo {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.login-logo h1 {
+    font-size: 1.6rem;
+    font-family: 'Syne', sans-serif;
+}
+.login-logo p { color: var(--text-muted); font-size: .85rem; margin-top: .25rem; }
+
+.error-msg {
+    background: rgba(255, 71, 87, 0.1);
+    border: 1px solid rgba(255, 71, 87, 0.3);
+    border-radius: var(--radius-sm);
+    padding: .65rem 1rem;
+    color: var(--danger);
+    font-size: .85rem;
+    margin-bottom: 1rem;
+}
+
+.messages-list .msg-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    margin-bottom: .75rem;
+}
+.msg-meta {
+    display: flex;
+    gap: 1rem;
+    font-size: .78rem;
+    color: var(--text-muted);
+    margin-bottom: .4rem;
+    font-family: 'JetBrains Mono', monospace;
+}
+.msg-text { font-size: .9rem; color: var(--text-secondary); }

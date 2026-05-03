@@ -1,0 +1,6 @@
+<?php
+$conn = mysqli_connect("localhost", "root", "", "shop");
+if (!$conn) {
+    die("DB connection failed");
+}
+?>
